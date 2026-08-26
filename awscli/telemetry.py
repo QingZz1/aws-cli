@@ -111,7 +111,21 @@ class CLISessionDatabaseConnection:
 
     def _ensure_host_id(self):
         cur = self.execute(self._CHECK_HOST_ID)
-        host_id_ct = cur.fetchone()[0]
+        row = cur.fetchone()
+        if row is None:
+            # No rows returned (e.g., database not yet set up or timeout)
+            # Insert the host ID to initialize.
+            self.execute(
+                self._INSERT_HOST_ID,
+                # Hardcode `0` as primary key to ensure
+                # there's only ever 1 host id in the table.
+                (
+                    0,
+                    str(uuid.uuid4()),
+                ),
+            )
+            return
+        host_id_ct = row[0]
         if host_id_ct == 0:
             self.execute(
                 self._INSERT_HOST_ID,
