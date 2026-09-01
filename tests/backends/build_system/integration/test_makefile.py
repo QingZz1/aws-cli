@@ -127,7 +127,7 @@ class TestMake(BaseArtifactTest):
         self.assert_built_exe_is_correct(workspace.cli_path)
         self.assert_no_pycache(workspace.cli_path)
 
-    @skip_if_windows(WINDOWS_SKIP_REASON)
+    @skip_if_windows(reason=WINDOWS_SKIP_REASON)
     def test_exe_without_deps(self, workspace: VEnvWorkspace):
         workspace.install_dependencies()
         workspace.install_pyinstaller()
