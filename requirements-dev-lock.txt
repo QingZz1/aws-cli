@@ -10,9 +10,9 @@ altgraph==0.17.4 \
     # via
     #   macholib
     #   pyinstaller
-attrs==23.2.0 \
-    --hash=sha256:935dc3b529c262f6cf76e50877d35a4bd3c1de194fd41f47a2b7ae8f19971f30 \
-    --hash=sha256:99b87a485a5820b23b879f04c2305b44b951b502fd64be915879d77a7e8fc6f1
+attrs==25.3.0 \
+    --hash=sha256:4a786bf3cd31e1d94ad381300935e28a1c174c284a7df297e0680482d18f775b \
+    --hash=sha256:8dc030a9e4a97e33202e0c4c1eef5221e44c4f8e8252c541e38d688e9951e9c5
     # via
     #   -r requirements-test.txt
     #   jsonschema
