@@ -1633,9 +1633,10 @@ class CommandParameters:
         # If the user provided local path does not exist, hard fail because
         # we know that we will not be able to upload the file.
         if 'locals3' == params['paths_type'] and not params['is_stream']:
-            if not os.path.exists(params['src']):
+            src_path = params['src']
+            if not os.path.exists(src_path):
                 raise RuntimeError(
-                    f'The user-provided path {params['src']} does not exist.'
+                    f'The user-provided path {src_path} does not exist.'
                 )
         # If the operation is downloading to a directory that does not exist,
         # create the directories so no warnings are thrown during the syncing
