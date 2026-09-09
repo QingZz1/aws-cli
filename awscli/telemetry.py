@@ -92,7 +92,7 @@ class CLISessionDatabaseConnection:
             # Process timed out waiting for database lock.
             # Return any empty `Cursor` object instead of
             # raising an exception.
-            return sqlite3.Cursor(self._connection)
+            return sqlite3.Cursor()
 
     def _ensure_cache_dir(self):
         _CACHE_DIR.mkdir(parents=True, exist_ok=True)
